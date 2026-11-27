@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivacyGuard | Digital Privacy Protector</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <span>Privacy<span class="accent">Guard</span></span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#password" class="nav-link">🔑 Password Checker</a>
+            <a href="#phishing" class="nav-link">🎣 Phishing Quiz</a>
+            <a href="#checklist" class="nav-link">✓ Privacy Checklist</a>
+            <a href="#tips" class="nav-link">💡 Security Tips</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="shield-card">
+                <span>🛡️</span>
+                <h3>Stay Protected!</h3>
+                <p>Small privacy steps create a safer digital life.</p>
+            </div>
+            <p class="version">PrivacyGuard v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Security Dashboard</h2>
+                <p>Your digital safety starts here.</p>
+            </div>
+            <button id="themeBtn" class="theme-btn">☀️</button>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">YOUR DIGITAL SAFETY COMPANION</span>
+                    <h1>Take control of your <span>privacy.</span></h1>
+                    <p>Monitor your digital habits and strengthen your online security.</p>
+                </div>
+                <div class="welcome-icon">🔐</div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Security Overview</h2>
+                <span>Live from your saved checks</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">🛡️</div>
+                    <p>Privacy Score</p>
+                    <h2 id="score">0%</h2>
+                    <small>Based on completed checks</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Checks Completed</p>
+                    <h2 id="completed">0</h2>
+                    <small>Privacy checklist</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">⚠️</div>
+                    <p>Pending Actions</p>
+                    <h2 id="pending">8</h2>
+                    <small>Things to improve</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-title">
+                        <h3>Privacy Health</h3>
+                        <span>Overall progress</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Getting started</span>
+                        <strong id="progressText">0% completed</strong>
+                    </div>
+                    <p id="healthMessage" class="health-message">Start your privacy check to improve your score.</p>
+                </div>
+
+                <div class="panel recommendation">
+                    <div class="recommend-icon">💡</div>
+                    <h3>Security Recommendation</h3>
+                    <p id="recommendation">Start by checking your password strength and account privacy settings.</p>
+                    <a href="#checklist">Improve security →</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="password" class="tool-section">
+            <div class="section-heading">
+                <h2>Password Strength Checker</h2>
+                <span>Check your password locally</span>
+            </div>
+
+            <div class="panel password-panel">
+                <div class="tool-heading">
+                    <span class="large-icon">🔑</span>
+                    <div>
+                        <h3>Is your password strong?</h3>
+                        <p>Check its strength without sending it anywhere.</p>
+                    </div>
+                </div>
+
+                <label for="passwordInput">Enter a password</label>
+                <div class="password-box">
+                    <input type="password" id="passwordInput" placeholder="Enter password..." autocomplete="new-password">
+                    <button id="togglePassword" type="button">Show</button>
+                </div>
+
+                <div class="strength-track">
+                    <div id="strengthBar"></div>
+                </div>
+
+                <h4 id="strengthText">Strength: Not checked</h4>
+                <ul id="passwordTips">
+                    <li>Use at least 12 characters.</li>
+                    <li>Include uppercase and lowercase letters.</li>
+                    <li>Include numbers and special characters.</li>
+                </ul>
+                <p class="notice">⚠️ Never enter a real or reused password into websites you do not trust. This demo evaluates input in your browser.</p>
+            </div>
+        </section>
+
+        <section id="phishing" class="tool-section">
+            <div class="section-heading">
+                <h2>Phishing Awareness Quiz</h2>
+                <span>Test your cybersecurity knowledge</span>
+            </div>
+
+            <div class="panel quiz-panel">
+                <span class="quiz-tag">SECURITY CHALLENGE</span>
+                <h3 id="question">You receive an email saying your bank account will be blocked. It asks you to click an unfamiliar link. What should you do?</h3>
+                <div id="answers" class="answers">
+                    <button class="answer" data-correct="false">Click the link immediately</button>
+                    <button class="answer" data-correct="true">Verify through the bank's official website or app</button>
+                    <button class="answer" data-correct="false">Share your password with the sender</button>
+                </div>
+                <p id="quizFeedback"></p>
+                <button id="nextQuestion" class="primary-btn" hidden>Next Question →</button>
+                <p class="quiz-score">Your quiz score: <strong id="quizScore">0</strong></p>
+            </div>
+        </section>
+
+        <section id="checklist" class="tool-section">
+            <div class="section-heading">
+                <h2>Privacy Checklist</h2>
+                <span>Complete these safety actions</span>
+            </div>
+
+            <div class="panel checklist-panel">
+                <div id="checklistItems"></div>
+            </div>
+        </section>
+
+        <section id="tips" class="tool-section">
+            <div class="section-heading">
+                <h2>Security Tips</h2>
+                <span>Build safer digital habits</span>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <span>🔐</span>
+                    <h3>Use Strong Passwords</h3>
+                    <p>Use unique, long passwords for every important account. Consider a trusted password manager.</p>
+                </div>
+                <div class="tip-card">
+                    <span>📱</span>
+                    <h3>Enable 2FA</h3>
+                    <p>Use two-factor authentication to add an extra layer of account protection.</p>
+                </div>
+                <div class="tip-card">
+                    <span>🎣</span>
+                    <h3>Avoid Suspicious Links</h3>
+                    <p>Check the sender and website address before opening links or attachments.</p>
+                </div>
+                <div class="tip-card">
+                    <span>🔄</span>
+                    <h3>Update Your Devices</h3>
+                    <p>Install software and security updates to fix known vulnerabilities.</p>
+                </div>
+                <div class="tip-card">
+                    <span>🌐</span>
+                    <h3>Review Permissions</h3>
+                    <p>Check which applications can access your location, camera and microphone.</p>
+                </div>
+                <div class="tip-card">
+                    <span>🚫</span>
+                    <h3>Protect Personal Data</h3>
+                    <p>Avoid sharing OTPs, passwords, financial details and sensitive information.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="brand">🛡️ Privacy<span class="accent">Guard</span></div>
+            <p>Protect your privacy. Secure your digital future.</p>
+            <small>Educational project • PrivacyGuard © 2026</small>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
